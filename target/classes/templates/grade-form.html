@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Оценяване на студент</title>
+    <style>
+        :root { color-scheme: light; }
+        body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: #f6f7fb; margin: 0; }
+        .wrap { max-width: 760px; margin: 40px auto; padding: 0 16px; }
+        .card { background: white; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.08); padding: 20px; }
+        h1 { margin: 0 0 6px; font-size: 22px; }
+        p.sub { margin: 0 0 18px; color: #4b5563; }
+        form { display: grid; gap: 14px; }
+        .row { display: grid; gap: 12px; grid-template-columns: 1fr; }
+        @media (min-width: 700px) { .row { grid-template-columns: 1fr 1fr; } }
+        label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+        input { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; }
+        input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,.2); }
+        .error { color: #b91c1c; font-size: 13px; margin-top: 6px; }
+        .actions { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
+        button { background: #4f46e5; color: white; border: 0; padding: 10px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+        button:hover { background: #4338ca; }
+        .hint { color: #6b7280; font-size: 13px; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="card">
+        <h1>Система за оценяване</h1>
+        <p class="sub">Въведете данните от изпита и присъствието.</p>
+
+        <form th:action="@{/grade}" th:object="${studentGradeForm}" method="post">
+            <div>
+                <label for="studentName">Име на студент</label>
+                <input id="studentName" type="text" th:field="*{studentName}" placeholder="Напр. Иван Иванов" />
+                <div class="error" th:if="${#fields.hasErrors('studentName')}" th:errors="*{studentName}"></div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label for="pointsEarned">Получени точки</label>
+                    <input id="pointsEarned" type="number" step="0.01" min="0" th:field="*{pointsEarned}" placeholder="Напр. 72" />
+                    <div class="error" th:if="${#fields.hasErrors('pointsEarned')}" th:errors="*{pointsEarned}"></div>
+                </div>
+                <div>
+                    <label for="pointsMax">Максимални точки</label>
+                    <input id="pointsMax" type="number" step="0.01" min="0" th:field="*{pointsMax}" placeholder="Напр. 100" />
+                    <div class="error" th:if="${#fields.hasErrors('pointsMax')}" th:errors="*{pointsMax}"></div>
+                </div>
+            </div>
+
+            <div>
+                <label for="attendancePercentage">Процент присъствие (0–100)</label>
+                <input id="attendancePercentage" type="number" step="0.1" min="0" max="100" th:field="*{attendancePercentage}" placeholder="Напр. 85" />
+                <div class="error" th:if="${#fields.hasErrors('attendancePercentage')}" th:errors="*{attendancePercentage}"></div>
+            </div>
+
+            <div class="actions">
+                <button type="submit">Изчисли оценка</button>
+                <span class="hint">Формула: Final = 0.9 × Exam% + 0.1 × Attendance%</span>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
+

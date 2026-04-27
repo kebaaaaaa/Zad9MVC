@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Резултат</title>
+    <style>
+        :root { color-scheme: light; }
+        body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: #f6f7fb; margin: 0; }
+        .wrap { max-width: 760px; margin: 40px auto; padding: 0 16px; }
+        .card { background: white; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.08); padding: 20px; }
+        h1 { margin: 0 0 12px; font-size: 22px; }
+        .grid { display: grid; gap: 10px; }
+        .item { display: flex; justify-content: space-between; gap: 14px; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 12px; }
+        .k { color: #4b5563; font-weight: 700; }
+        .v { font-weight: 800; }
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #eef2ff; color: #3730a3; font-weight: 800; }
+        a { display: inline-block; margin-top: 14px; text-decoration: none; color: #4f46e5; font-weight: 700; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="card" th:with="r=${result}">
+        <h1>Резултат за <span th:text="${r.studentName}">Студент</span></h1>
+
+        <div class="grid">
+            <div class="item">
+                <div class="k">Изпитен процент</div>
+                <div class="v"><span th:text="${r.examPercentage}">0</span>%</div>
+            </div>
+            <div class="item">
+                <div class="k">Присъствие</div>
+                <div class="v"><span th:text="${r.attendancePercentage}">0</span>%</div>
+            </div>
+            <div class="item">
+                <div class="k">Крайна стойност</div>
+                <div class="v"><span th:text="${r.finalScorePercentage}">0</span>%</div>
+            </div>
+            <div class="item">
+                <div class="k">Оценка</div>
+                <div class="v">
+                    <span class="badge">
+                        <span th:text="${r.grade}">0</span>
+                        <span th:text="${r.gradeLabel}">-</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <a th:href="@{/}">← Нова проверка</a>
+    </div>
+</div>
+</body>
+</html>
+

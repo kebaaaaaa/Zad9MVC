@@ -1,0 +1,5 @@
+bg/dskk/mvc/grading/GradeResult.class
+bg/dskk/mvc/grading/GradingController.class
+bg/dskk/mvc/grading/GradingService.class
+bg/dskk/mvc/grading/StudentGradeForm.class
+bg/dskk/mvc/MvcApplication.class
